@@ -1,431 +1,96 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Admin Keuangan Virtual 24 Jam — Pembukuan Otomatis via Chat
-    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>ChatAkun — Pembukuan Kedai Kopi &amp; Pajak Beres Lewat Chat WhatsApp</title>
     <meta
       name="description"
-      content="Tinggalkan pembukuan manual. Admin virtual kami siap mencatat pemasukan, pengeluaran, dan memisahkan dana pribadi usaha Anda 24 jam penuh hanya lewat chat."
+      content="Cukup chat di WhatsApp, pembukuan kedai kopi &amp; pajak beres otomatis. Kasir tutup shift, barista cek stok, hingga foto nota belanja lewat WA. Coba gratis 7 hari."
     />
+    <meta name="theme-color" content="#1C1D21" />
+
+    <!-- Favicon & App Icon -->
+    <link rel="icon" type="image/svg+xml" href="/chatakun-icon.svg" />
+    <link
+      rel="alternate icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBBF24'/%3E%3Cpath d='M18 22c0-4.4 3.6-8 8-8h12c4.4 0 8 3.6 8 8v12c0 4.4-3.6 8-8 8h-8l-7 6v-6h-1c-2.2 0-4-1.8-4-4V22z' fill='%231C1D21'/%3E%3Cpath d='M26 28l4 4 8-8' stroke='%23FBBF24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap"
-    />
-    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap"
-      media="print"
-      onload="this.media = 'all'"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap"
-      />
-    </noscript>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              dark: {
+                base: '#1C1D21',
+                card: '#24262B',
+                border: '#2F323A',
+              },
+              cream: {
+                soft: '#FFFAE9',
+                light: '#F5F6FA',
+              },
+              brand: {
+                gold: '#FBBF24',
+                goldHover: '#FCD34D',
+                green: '#10B981',
+              },
+            },
+            boxShadow: {
+              gold: '0 14px 34px -10px rgba(251, 191, 36, 0.45)',
+              card: '0 20px 50px -15px rgba(0, 0, 0, 0.45)',
+            },
+          },
+        },
+      };
+    </script>
+
     <style>
-      :root {
-        --bg: #0a0908;
-        --bg-2: #0f0d0b;
-        --surface: #16130f;
-        --surface-2: #1c1813;
-        --line: rgba(232, 185, 72, 0.14);
-        --line-soft: rgba(245, 243, 238, 0.08);
-        --gold: #e8b948;
-        --gold-2: #f5d488;
-        --gold-deep: #c2901c;
-        --green: #5fd0a0;
-        --text: #f6f2e9;
-        --muted: #a99f8d;
-        --muted-2: #9a9180;
-        --radius: 20px;
-        --maxw: 1140px;
-        --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-        -webkit-text-size-adjust: 100%;
-      }
       body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-        line-height: 1.6;
+        background-color: #1C1D21;
+        color: #F5F6FA;
+        -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
-        position: relative;
       }
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background:
-          radial-gradient(60% 50% at 80% -5%, rgba(232, 185, 72, 0.16), transparent 60%),
-          radial-gradient(50% 40% at 5% 15%, rgba(232, 185, 72, 0.07), transparent 55%),
-          radial-gradient(70% 60% at 50% 110%, rgba(95, 208, 160, 0.06), transparent 60%);
+      /* Subtle Grid Background for Dark Hero */
+      .bg-hero-grid {
+        background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px);
+        background-size: 24px 24px;
       }
-      body::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        opacity: 0.035;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      /* Custom Accordion Smooth Toggle */
+      details > summary {
+        list-style: none;
       }
-      .wrap {
-        max-width: var(--maxw);
-        margin: 0 auto;
-        padding: 0 22px;
-        position: relative;
-        z-index: 1;
+      details > summary::-webkit-details-marker {
+        display: none;
       }
-
-      h1, h2, h3 {
-        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-        font-weight: 800;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
+      details[open] .faq-icon {
+        transform: rotate(45deg);
       }
-      a { color: inherit; text-decoration: none; }
-      .gold { color: var(--gold-2); }
-      
-      .topbar {
-        position: relative;
-        z-index: 5;
-        text-align: center;
-        background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-deep));
-        color: #1a1305;
-        font-weight: 700;
-        font-size: 13px;
-        letter-spacing: 0.02em;
-        padding: 9px 16px;
-      }
-
-      nav {
-        position: relative;
-        z-index: 5;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 16px 0;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 800;
-        font-size: 15px;
-      }
-      .brand .dot {
-        width: 30px; height: 30px; border-radius: 9px;
-        background: linear-gradient(145deg, var(--gold-2), var(--gold-deep));
-        display: grid; place-items: center; color: #160f02;
-        font-weight: 800; font-size: 17px;
-        box-shadow: 0 6px 18px -6px rgba(232, 185, 72, 0.6);
-      }
-
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-        font-weight: 800; font-size: 16px; padding: 17px 30px;
-        border-radius: 14px; cursor: pointer; border: 0;
-        transition: transform 0.2s, box-shadow 0.25s;
-        text-align: center;
-      }
-      .btn-gold {
-        background: linear-gradient(150deg, var(--gold-2), var(--gold) 55%, var(--gold-deep));
-        color: #160f02;
-        box-shadow: 0 16px 40px -14px rgba(232, 185, 72, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      }
-      .btn-gold:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 22px 55px -14px rgba(232, 185, 72, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      }
-      .btn-ghost {
-        background: transparent; color: var(--text); border: 1px solid var(--line);
-      }
-      .btn-ghost:hover {
-        background: rgba(245, 243, 238, 0.04); border-color: var(--gold);
-      }
-      .btn-block { width: 100%; }
-
-      /* --- CSS HERO SECTION --- */
-      .hero { padding: 10px 0 60px; }
-      .hero-grid { 
-        display: grid; 
-        grid-template-columns: 1.05fr 0.95fr; 
-        gap: 30px; 
-        align-items: center; 
-        max-width: 1000px; 
-        margin: 0 auto; 
-      }
-      .hero-left { text-align: left; }
-      .hero-right { position: relative; }
-      
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 20px;
-      }
-      .hero-badge .stars {
-        color: var(--gold-2);
-        font-size: 14px;
-        letter-spacing: 2px;
-      }
-      .hero-badge .text {
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--gold-2);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        border-left: 2px solid rgba(232, 185, 72, 0.3);
-        padding-left: 10px;
-      }
-
-      .hero h1 { font-size: clamp(32px, 4vw, 48px); margin: 0 0 24px; line-height: 1.15; }
-      .hero h1 .u { background: linear-gradient(120deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; color: transparent; }
-      
-      .hero-list { list-style: none; margin: 0 0 24px 0; display: grid; gap: 14px; }
-      .hero-list li { display: flex; gap: 12px; font-size: 15px; color: var(--text); align-items: flex-start; line-height: 1.4; font-weight: 500;}
-      .hero-list li .icon-x { color: #ff5f57; font-weight: bold; flex: none; }
-      .hero-list li .icon-v { color: var(--green); font-weight: bold; flex: none; }
-
-      .zotov-box {
-        background: linear-gradient(145deg, var(--surface-2), var(--surface)); 
-        border: 1px solid rgba(232, 185, 72, 0.3); 
-        border-radius: 16px; 
-        padding: 22px; 
-        text-align: left; 
-        width: 88%; 
-        margin: -40px auto 0;
-        position: relative; 
-        z-index: 2; 
-        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.7);
-      }
-
-      /* --- CSS CREATOR PROFILE --- */
-      .creator-box {
-        display: grid;
-        grid-template-columns: 0.8fr 1.2fr;
-        gap: 40px;
-        align-items: center;
-        max-width: 960px;
-        margin: 0 auto;
-        background: linear-gradient(160deg, var(--surface-2), var(--surface));
-        border: 1px solid var(--line-soft);
-        border-radius: 24px;
-        padding: 40px;
-        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.4);
-      }
-      .creator-img {
-        width: 100%;
-        border-radius: 16px;
-        border: 2px solid rgba(232, 185, 72, 0.2);
-        background: #000; /* Warna dasar jika gambar transparan */
-        object-fit: cover;
-      }
-      .creator-content { text-align: left; }
-      .creator-content h3 { font-size: 32px; color: var(--text); margin-bottom: 6px; }
-      .creator-content .title { font-size: 15px; color: var(--gold-2); font-weight: 700; margin-bottom: 24px; letter-spacing: 0.02em; }
-      .creator-content p { font-size: 15.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
-      .creator-content .quote { font-style: italic; color: #FFF; font-weight: 600; border-left: 3px solid var(--gold); padding-left: 14px; margin-top: 24px; }
-      
-      @media (max-width: 900px) {
-        .creator-box { grid-template-columns: 1fr; text-align: center; gap: 30px; padding: 30px 20px; }
-        .creator-img { max-width: 300px; margin: 0 auto; }
-        .creator-content { text-align: center; }
-        .creator-content .quote { border-left: none; padding-left: 0; }
-      }
-      
-      /* --- GENERAL SECTION CSS --- */
-      .sec { padding: 80px 0; }
-      
-      /* --- KELAS KHUSUS ZEBRA STRIPING KONTRAST TINGGI --- */
-      .sec-zebra {
-        background-color: #FFFBEA; /* Warna kuning muda pucat ala Awas Tukang */
-        color: #1A1305; /* Teks Hitam Kecoklatan */
-        border-top: 1px solid #E8D596;
-        border-bottom: 1px solid #E8D596;
-      }
-      .sec-zebra h2, .sec-zebra h3, .sec-zebra b { color: #1A1305; }
-      .sec-zebra .sec-head p, .sec-zebra .pain p, .sec-zebra .oc p, .sec-zebra details .ans {
-        color: #594A31; /* Teks subjudul / paragraf agak diredupkan */
-      }
-      .sec-zebra .eyebrow {
-        background: rgba(232, 185, 72, 0.2);
-        border-color: rgba(232, 185, 72, 0.5);
-        color: #9C6C04;
-      }
-      .sec-zebra .pain-foot { color: #1A1305; }
-      .sec-zebra .pain-foot .gold { color: #9C6C04; font-weight: 800; }
-      
-      /* Cards dalam Zebra */
-      .sec-zebra .pain, .sec-zebra .oc, .sec-zebra details {
-        background: #FFFFFF;
-        border: 1px solid #E8D596;
-        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.06);
-      }
-      .sec-zebra .faq summary { color: #1A1305; }
-      .sec-zebra .faq summary .pm { border-color: #E8D596; color: #9C6C04; }
-
-      /* Authority Section dalam Zebra */
-      .authority-box {
-        max-width: 900px; margin: 0 auto; 
-        background: linear-gradient(160deg, var(--surface-2), var(--surface)); 
-        border: 1px solid var(--gold); border-radius: 24px; padding: 40px; 
-        display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
-        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
-      }
-      .authority-item {
-        background: rgba(255,255,255,0.03); border: 1px solid var(--line); 
-        padding: 20px; border-radius: 16px; display: flex; gap: 16px; align-items: center;
-      }
-      .auth-title { font-size: 20px; margin-bottom: 12px; color: var(--gold-2); }
-      .auth-desc { font-size: 15px; margin-bottom: 16px; color: var(--muted); }
-      .auth-feat-title { font-size: 16px; margin-bottom: 4px; }
-      .auth-feat-desc { font-size: 13px; margin: 0; color: var(--muted); }
-      
-      .sec-zebra .authority-box {
-        background: #FFFFFF; border-color: #E8D596; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
-      }
-      .sec-zebra .authority-item { background: #FFFBEA; border-color: #E8D596; }
-      .sec-zebra .auth-title { color: #9C6C04; }
-      .sec-zebra .auth-feat-title { color: #1A1305; }
-      .sec-zebra .auth-desc, .sec-zebra .auth-feat-desc { color: #594A31; }
-      /* ---------------------------------------------------- */
-
-      .sec-head { max-width: 680px; margin: 0 auto 50px; text-align: center; }
-      .sec-head h2 { font-size: clamp(28px, 3.6vw, 44px); margin-bottom: 16px; margin-top:15px; }
-      .sec-head p { color: var(--muted); font-size: 17px; }
-
-      .pains { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 880px; margin: 0 auto; }
-      .pain { background: linear-gradient(160deg, var(--surface), var(--bg-2)); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 24px; display: flex; gap: 15px; }
-      .pain .x { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 90, 90, 0.1); border: 1px solid rgba(255, 90, 90, 0.25); color: #ff8a80; display: grid; place-items: center; font-weight: 700; }
-      .pain b { font-weight: 800; font-size: 18px; display: block; margin-bottom: 5px; }
-      .pain p { color: var(--muted); font-size: 14.5px; }
-
-      .playground-wrap {
-        background-color: #0f0d0b; border: 1px solid var(--line); border-radius: 24px;
-        box-shadow: var(--shadow); margin-top: 40px; padding: 0; position: relative;
-        max-width: 800px; margin-left: auto; margin-right: auto;
-      }
-
-      .outcomes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 900px; margin: 0 auto;}
-      .oc { background: linear-gradient(160deg, var(--surface), var(--bg-2)); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 26px; }
-      .oc .ic { width: 46px; height: 46px; border-radius: 13px; background: rgba(232, 185, 72, 0.1); border: 1px solid var(--line); display: grid; place-items: center; font-size: 22px; margin-bottom: 16px; }
-      .oc h3 { font-size: 19px; margin-bottom: 8px; }
-      .oc p { color: var(--muted); font-size: 14.5px; }
-
-      .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 960px; margin: 0 auto; align-items: stretch;}
-      .card-diy { background: linear-gradient(160deg, var(--surface), var(--bg-2)); border: 1px solid #333333; border-radius: 24px; padding: 36px 30px; opacity: 0.95; display: flex; flex-direction: column; }
-      .card-dfy { background: linear-gradient(160deg, var(--surface-2), var(--surface)); border: 2px solid var(--gold); border-radius: 24px; padding: 36px 30px; box-shadow: 0 30px 60px -20px rgba(232, 185, 72, 0.25); position: relative; transform: scale(1.03); z-index: 2; display: flex; flex-direction: column;}
-      .card-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(150deg, var(--gold-2), var(--gold-deep)); color: #111; padding: 6px 20px; border-radius: 20px; font-weight: 800; font-size: 13px; letter-spacing: 0.05em; white-space: nowrap; box-shadow: 0 10px 20px -5px rgba(232, 185, 72, 0.5);}
-      
-      .price-head { text-align: center; margin-bottom: 24px; }
-      .price-head h3 { font-size: 22px; margin-bottom: 6px; }
-      .price-head .label { font-size: 13px; color: var(--muted); }
-      .price-head .amount { font-size: 42px; font-weight: 800; color: var(--gold-2); line-height: 1.1; margin-top: 10px; display: block;}
-      .price-head .sub-amount { font-size: 14px; color: var(--muted-2); display: block; margin-top: 4px; }
-      
-      .incl { margin: 0 0 30px 0; display: grid; gap: 12px; flex-grow: 1; }
-      .incl li { list-style: none; display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--text); }
-      .incl li .c { flex: none; color: var(--gold); font-weight: 800; }
-      .incl li.x .c { color: #ff5f57; }
-      .incl li.x { color: var(--muted-2); }
-
-      .faq { max-width: 740px; margin: 0 auto; display: grid; gap: 10px; }
-      details { background: linear-gradient(160deg, var(--surface), var(--bg-2)); border: 1px solid var(--line-soft); border-radius: 14px; transition: 0.3s; }
-      details[open] { border-color: var(--line); }
-      summary { list-style: none; cursor: pointer; padding: 19px 22px; font-weight: 700; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; }
-      summary::-webkit-details-marker { display: none; }
-      summary .pm { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--gold-2); font-size: 17px; transition: 0.3s; }
-      details[open] summary .pm { transform: rotate(45deg); background: rgba(232, 185, 72, 0.1); }
-      details .ans { padding: 0 22px 20px; color: var(--muted); font-size: 14.5px; }
-
-      .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
-      .reveal.in { opacity: 1; transform: none; }
-
-      @media (max-width: 900px) {
-        .pains, .outcomes { grid-template-columns: 1fr; }
-        .hero-grid { grid-template-columns: 1fr; gap: 10px; }
-        .hero-left { text-align: center; display: flex; flex-direction: column; align-items: center; }
-        .hero-list { text-align: left; }
-        .zotov-box { width: 95%; margin-top: -20px; padding: 18px; }
-        .authority-box { grid-template-columns: 1fr; text-align: center; }
-        .authority-item { text-align: left; }
-      }
-
-      @media (max-width: 640px) {
-        body { text-align: center; }
-        .hero { padding: 0 0 20px 0 !important; } 
-        #demo { padding-top: 20px !important; } 
-        #demo .sec-head { margin-bottom: 24px !important; } 
-        
-        .pricing-grid { grid-template-columns: 1fr; gap: 36px; }
-        .card-dfy { transform: scale(1); }
-        .pain, .oc, .incl li { flex-direction: column; align-items: center; text-align: center; }
-        .pain .x, .oc .ic { margin: 0 auto 10px; }
-        .faq summary, .faq .ans { text-align: left; }
-      }
-      /* --- CSS EFEK ANIMASI VIDEO (ZOOM & PLAY BUTTON) --- */
-      #video-overlay {
-        overflow: hidden !important; 
-      }
-      #vid-poster {
-        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      }
-      
-      /* Tombol Play Lebih Besar & Elegan (Efek Kaca) */
-      .play-btn-large {
-        position: relative;
-        z-index: 3;
-        width: 100px;
-        height: 100px;
-        background: rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 2px solid rgba(255, 255, 255, 0.8);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        transition: all 0.3s ease;
-      }
-      .play-btn-large svg {
-        width: 44px;
-        height: 44px;
-        fill: #ffffff;
-        margin-left: 6px;
-        transition: fill 0.3s ease;
-      }
-      
-      /* Reaksi Saat Kotak Video Disorot (Hover) */
-      #video-overlay:hover #vid-poster {
-        transform: scale(1.08); /* Gambar membesar (Zoom-in) */
-      }
-      #video-overlay:hover .play-btn-large {
-        background: #FF6B00; /* Tombol berubah Orange */
-        border-color: #FF6B00;
-        transform: scale(1.1); /* Tombol ikut membesar sedikit */
-        box-shadow: 0 15px 40px rgba(255, 107, 0, 0.5);
+      /* Interactive Mockup Pill Active State */
+      .sim-btn.active {
+        background-color: #FBBF24;
+        color: #1C1D21;
+        border-color: #FBBF24;
       }
     </style>
 
-    <!-- Meta Pixel Code -->
+   <!-- Meta Pixel Code -->
 <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -436,520 +101,998 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1795577365019309');
-  fbq('track', 'ViewContent');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: 'ChatAkun Landing Page F&B' });
 </script>
-<noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1795577365019309&ev=ViewContent&noscript=1"
-/></noscript>
+<noscript>
+  <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1795577365019309&ev=PageView&noscript=1"
+  />
+  <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1795577365019309&ev=ViewContent&noscript=1"
+  />
+</noscript>
 <!-- End Meta Pixel Code -->
-
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "yzk93h2ji0");
-    </script>
   </head>
 
-  <body>
-    <!-- TOPBAR -->
-    <div class="topbar">
-      ⚡ PROMO SPESIAL BULAN INI &nbsp;•&nbsp; Bebas Biaya Bulanan & Gratis Server 1 Tahun untuk Paket Terima Beres
-    </div>
+  <body class="font-sans selection:bg-brand-gold selection:text-dark-base pb-20 md:pb-0">
+    <!-- =====================================================================
+         1. TOP BAR MINIMALIS (STICKY & DISTRACTION-FREE)
+         ===================================================================== -->
+    <header
+      class="sticky top-0 z-40 bg-dark-base/95 backdrop-blur-md border-b border-dark-border"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Logo ChatAkun + Tagline -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <div
+            class="w-9 h-9 rounded-xl bg-brand-gold flex items-center justify-center shrink-0 shadow-sm group-hover:bg-brand-goldHover transition"
+          >
+            <svg class="w-5 h-5 text-dark-base" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9.83l-4.12 3.53A1 1 0 0 1 4 20.77V5zm11.7 3.3a1 1 0 0 0-1.4 0L10.5 12.1l-1.8-1.8a1 1 0 0 0-1.4 1.4l2.5 2.5a1 1 0 0 0 1.4 0l4.5-4.5a1 1 0 0 0 0-1.4z"
+              />
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight">
+              <span class="text-white">Chat</span><span class="text-brand-gold">Akun</span>
+            </span>
+            <span
+              class="text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.16em] text-gray-400 uppercase mt-0.5"
+            >
+              CHAT TERCATAT
+            </span>
+          </div>
+        </a>
 
-    <header class="wrap">
-      <nav>
-        <div class="brand"><span class="dot">₹</span> Hakim Labs</div>
-      </nav>
+        <!-- Action Buttons Only (No Distracting Nav Links) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href="https://dash.chatakun.workers.dev/"
+            data-cta="login"
+            class="text-xs sm:text-sm font-semibold text-gray-300 hover:text-white px-2.5 py-2 rounded-lg transition"
+          >
+            Masuk
+          </a>
+          <a
+            href="https://dash.chatakun.workers.dev/?mode=demo"
+            data-cta="demo-header"
+            class="bg-brand-gold hover:bg-brand-goldHover text-dark-base font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-gold transition transform active:scale-95 whitespace-nowrap"
+          >
+            Coba Gratis &rarr;
+          </a>
+        </div>
+      </div>
     </header>
 
     <main>
-      <!-- SECTION 1: HERO (Hitam) -->
-      <section class="hero">
-        <div class="wrap hero-grid">
-          
-          <div class="hero-left">
-            <div class="hero-badge reveal">
-              <div class="stars">⭐⭐⭐⭐⭐</div>
-              <div class="text">Asisten Keuangan UMKM</div>
-            </div>
-            
-            <h1 class="reveal">
-              Lupakan Rekap Manual.<br><span class="u">Laba-Rugi Beres</span> Hanya Lewat Chat.
-            </h1>
-            
-            <ul class="hero-list reveal">
-              <li><span class="icon-x">✕</span> <span>Selamat tinggal rekap nota tengah malam.</span></li>
-              <li><span class="icon-v">✓</span> <span>Ketik di Telegram, tabel terisi otomatis.</span></li>
-              <li><span class="icon-v">✓</span> <span>Pantau omzet & profit real-time dari HP.</span></li>
-            </ul>
-          </div>
+      <!-- =====================================================================
+           2. HERO SECTION (ABOVE-THE-FOLD MOBILE-FIRST HIGH-CRO)
+           ===================================================================== -->
+      <section id="hero" class="relative bg-dark-base bg-hero-grid pt-7 pb-14 sm:pt-12 sm:pb-20 border-b border-dark-border">
+        <div
+          class="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-brand-gold/10 to-transparent pointer-events-none"
+        ></div>
 
-          <div class="hero-right reveal">
-            <div style="width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(232, 185, 72, 0.2); box-shadow: 0 10px 30px -5px rgba(0,0,0,0.8); background: #000; position: relative;">
-               <video autoplay loop muted playsinline style="width: 100%; display: block; opacity: 0.95;">
-                 <source src="demo-admin1.mp4" type="video/mp4">
-               </video>
-               <div style="position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.8); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; color: var(--gold-2); border: 1px solid rgba(232, 185, 72, 0.4); letter-spacing: 0.05em;">
-                 🔴 LIVE DEMO
-               </div>
-            </div>
-            
-            <div class="zotov-box">
-               <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.5;">
-                 Tinggalkan Excel ribet. AI cerdas kami mengubah chat biasa Anda menjadi laporan keuangan lengkap secara <i>real-time</i>.
-               </p>
-               <a href="#order" class="btn btn-gold btn-block" style="padding: 14px 20px; font-size: 15px;">Lihat Detail Paket →</a>
-               <div style="text-align: center; font-size: 11.5px; color: var(--muted-2); margin-top: 12px; font-weight: 500;">
-                  👇 Atau scroll untuk penjelasan lengkap
-               </div>
-            </div>
-          </div>
-          
-        </div>
-      </section>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <!-- Left Column: Pain-to-Outcome Copy & Single Primary CTA -->
+            <div class="lg:col-span-6 text-left">
+              <!-- Badge -->
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-card border border-brand-gold/30 text-brand-gold text-xs sm:text-sm font-bold mb-5"
+              >
+                <span>✨ Khusus Pemilik Kedai Kopi &amp; F&amp;B Indonesia</span>
+              </div>
 
-      <!-- SECTION 2: FAKTA PAHIT (Zebra Kuning Muda - Kontras Tinggi) -->
-      <section class="sec sec-zebra">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">FAKTA PAHIT PEMBUKUAN MANUAL</span>
-            <h2>Boro-boro Lihat Grafik Profit Bulanan, Misahin Jatah Dapur & Modal Saja Masih Sering Pusing? Cek ini.</h2>
-          </div>
-          <div class="pains">
-            
-            <div class="pain reveal">
-              <div class="x">✕</div>
-              <div>
-                <b>Kas Usaha & Pribadi Tercampur</b>
-                <p>Ambil dana dari laci toko buat belanja dapur tanpa dicatat. Laporan laba/rugi hancur, dan akhir bulan bingung ke mana perginya modal.</p>
+              <!-- Headline -->
+              <h1
+                class="text-[28px] leading-[1.18] sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white mb-4"
+              >
+                Cukup Chat di WhatsApp,
+                <span class="text-brand-gold">Pembukuan Kedai &amp; Pajak</span>
+                Beres Otomatis.
+              </h1>
+
+              <!-- Subheadline -->
+              <p class="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed mb-7">
+                Kasir tutup shift, barista cek stok, hingga foto nota belanja cukup lewat WA. Anda
+                terima bersih <strong class="text-white">8 Laporan Keuangan &amp; Pajak Siap Cetak PDF</strong> tanpa perlu jago akuntansi.
+              </p>
+
+              <!-- Primary CTA -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4">
+                <a
+                  href="https://dash.chatakun.workers.dev/?mode=demo"
+                  data-cta="demo-hero"
+                  class="inline-flex items-center justify-center gap-2 bg-brand-gold hover:bg-brand-goldHover text-dark-base font-extrabold text-base sm:text-lg px-6 py-4 rounded-2xl shadow-gold transition transform hover:-translate-y-0.5 active:scale-[0.99] text-center"
+                >
+                  <span>🚀 Coba Gratis 7 Hari (Tanpa Kartu Kredit) &rarr;</span>
+                </a>
               </div>
-            </div>
-            
-            <div class="pain reveal">
-              <div class="x">✕</div>
-              <div>
-                <b>Malas Rekap Malam-Malam</b>
-                <p>Sudah lelah mengurus operasional seharian, malamnya masih harus berhadapan dengan rumus Excel di laptop yang bikin kepala pusing.</p>
-              </div>
-            </div>
-            
-            <div class="pain reveal">
-              <div class="x">✕</div>
-              <div>
-                <b>Bocor Halus Pengeluaran Kecil</b>
-                <p>Bayar parkir, bensin, atau beli kresek sering luput dicatat karena repot buka buku. Padahal jika diakumulasi tiap bulan, nominal receh ini bisa menggerus laba bersih Anda tanpa disadari.</p>
-              </div>
-            </div>
-            
-            <div class="pain reveal">
-              <div class="x">✕</div>
-              <div>
-                <b>Gaji Admin Manusia Terlalu Mahal</b>
-                <p>Mau rekrut staf khusus mencatat harus sedia Rp 2-3 Juta sebulan. Belum biaya THR, dan namanya manusia kadang masih sering salah hitung.</p>
+
+              <!-- Trust Micro-copy -->
+              <div
+                class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-300 font-medium"
+              >
+                <span class="inline-flex items-center gap-1">
+                  <span class="text-brand-green font-bold">✓</span> Masuk 1 pintu pakai No. WA
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="text-brand-green font-bold">✓</span> Tanpa install aplikasi
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="text-brand-green font-bold">✓</span> Enkripsi Zero-Knowledge (UU PDP)
+                </span>
               </div>
             </div>
 
-          </div>
-          
-          <p class="pain-foot reveal" style="margin-top: 48px; text-align: center;">
-            Jika Anda mengalami <span class="gold">minimal 2 dari 4</span> masalah di atas, mengabaikannya hanya akan membuat bisnis Anda jalan di tempat.
-          </p>
-
-        </div>
-      </section>
-
-      <!-- SECTION 3: DEMO VIDEO SOLUSI (Hitam) -->
-      <section class="sec" id="demo">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">Tinggal Chat, Tabel Terisi Sendiri</span>
-            <h2>Lihat Betapa Mudahnya Mencatat Transaksi</h2>
-            <p>Sistem ini dirancang khusus untuk Anda yang sibuk. Tonton video singkat ini untuk melihat bagaimana chat biasa otomatis menjadi laporan rapi.</p>
-          </div>
-          
-          <div id="video-container" class="playground-wrap reveal">
-            <!-- STRUKTUR VIDEO ANTI MACET DENGAN OVERLAY ANIMASI -->
-            <div style="position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 16/9;">
-              
-              <!-- Layer 1: Video asli -->
-              <video id="demoVideo" loop playsinline controls preload="metadata" style="position: absolute; top:0; left:0; width: 100%; height: 100%; z-index: 1;">
-                <source src="demo-produk1.mp4" type="video/mp4">
-                Maaf, browser Anda tidak mendukung pemutaran video.
-              </video>
-              
-              <!-- Layer 2: Overlay berisi Poster dan Tombol Play Baru -->
-              <div id="video-overlay" style="position: absolute; inset: 0; z-index: 2; background: #000; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                
-                <img id="vid-poster" src="poster-demo1.webp" alt="Demo Admin Virtual" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85;">
-                
-                <!-- Memanggil Class Tombol Play Terbaru -->
-                <div class="play-btn-large">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <!-- Right / Bottom Column: Interactive WA Chat -> Live Dashboard Mockup -->
+            <div class="lg:col-span-6">
+              <div
+                class="bg-dark-card border border-dark-border rounded-3xl p-4 sm:p-5 shadow-card"
+              >
+                <!-- Interactive Scenario Switcher -->
+                <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-dark-border">
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-gray-400">
+                    Simulasi Chat &rarr; Laporan
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-scenario="shift"
+                      class="sim-btn active text-[11px] font-bold px-2.5 py-1 rounded-lg border border-dark-border text-gray-300 transition cursor-pointer"
+                    >
+                      1. Tutup Shift
+                    </button>
+                    <button
+                      type="button"
+                      data-scenario="nota"
+                      class="sim-btn text-[11px] font-bold px-2.5 py-1 rounded-lg border border-dark-border text-gray-300 transition cursor-pointer"
+                    >
+                      2. Beli Bahan
+                    </button>
+                  </div>
                 </div>
-                
-              </div>
-            </div>
-            
-            <div id="click-hint" style="text-align: center; font-size: 13px; color: var(--muted); padding: 12px 0 4px; font-weight: 600; letter-spacing: 0.05em; background: #1a1a1a;">
-              👆 KLIK UNTUK MEMUTAR VIDEO DEMO LENGKAP
-            </div>
-          </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- SECTION 4: FITUR PINTAR (Zebra Kuning Muda) -->
-      <section class="sec sec-zebra">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">Fitur Pintar untuk Bisnis Anda</span>
-            <h2>Otomatisasi Penuh, Bebas Repot, dan Nyaris Tanpa Biaya Perawatan.</h2>
-          </div>
-          <div class="outcomes">
-            
-            <div class="oc reveal">
-              <div class="ic">🗂️</div>
-              <h3>Otomatis Pisah Pengeluaran Pribadi</h3>
-              <p>Sistem otomatis mengenali dan mengkategorikan pengeluaran pribadi agar tidak merusak angka Laba/Rugi murni usaha Anda.</p>
-            </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+                  <!-- Mockup HP WhatsApp Staf -->
+                  <div class="bg-[#111B21] rounded-2xl border border-white/10 overflow-hidden flex flex-col justify-between">
+                    <!-- WA Header -->
+                    <div class="bg-[#202C33] px-3 py-2.5 flex items-center gap-2.5">
+                      <div
+                        class="w-7 h-7 rounded-full bg-brand-gold text-dark-base font-extrabold text-xs flex items-center justify-center shrink-0"
+                      >
+                        CA
+                      </div>
+                      <div class="leading-tight">
+                        <div class="text-xs font-bold text-white flex items-center gap-1">
+                          Bot ChatAkun <span class="text-brand-green text-[10px]">●</span>
+                        </div>
+                        <div class="text-[10px] text-gray-400">Online • Admin Keuangan WA</div>
+                      </div>
+                    </div>
 
-            <div class="oc reveal">
-              <div class="ic">🧠</div>
-              <h3>Paham Bahasa Sehari-hari</h3>
-              <p>Typo sedikit atau pakai singkatan? Tidak masalah. Sistem AI cerdas menangkap maksud ketikan Anda layaknya ngobrol biasa.</p>
-            </div>
-            
-            <div class="oc reveal">
-              <div class="ic">📊</div>
-              <h3>Tanya Ringkasan Penjualan</h3>
-              <p>Ingin tahu omzet hari ini? Cukup tanya ke bot via chat, dan sistem akan langsung menyajikan ringkasan (summary) keuangan Anda detik itu juga.</p>
-            </div>
-            
-            <div class="oc reveal">
-              <div class="ic">💎</div>
-              <h3>Operasional Nyaris Gratis</h3>
-              <p>Bebas pusing tagihan bulanan. Anda mendapat gratis server 1 tahun penuh, ditambah kuota token chat melimpah untuk transaksi harian UMKM.</p>
-            </div>
+                    <!-- WA Messages -->
+                    <div id="wa-chat-body" class="p-3 space-y-2.5 text-xs">
+                      <!-- User Bubble 1 -->
+                      <div class="bg-[#005C4B] text-white p-2.5 rounded-xl rounded-tr-none ml-4 shadow-sm">
+                        <p id="wa-msg-1" class="leading-snug">
+                          Tutup kasir shift pagi: tunai 650rb, QRIS 2jt
+                        </p>
+                        <span class="block text-[9px] text-emerald-200/80 text-right mt-1">14:02 ✓✓</span>
+                      </div>
+                      <!-- User Bubble 2 -->
+                      <div class="bg-[#005C4B] text-white p-2.5 rounded-xl rounded-tr-none ml-6 shadow-sm">
+                        <p id="wa-msg-2" class="leading-snug">
+                          Beli susu 95rb (foto struk terlampir 🧾)
+                        </p>
+                        <span class="block text-[9px] text-emerald-200/80 text-right mt-1">14:03 ✓✓</span>
+                      </div>
+                      <!-- Bot Reply -->
+                      <div class="bg-[#202C33] text-gray-100 p-2.5 rounded-xl rounded-tl-none mr-3 border border-white/5">
+                        <p id="wa-bot-reply" class="leading-snug text-[11px]">
+                          ✅ <strong class="text-brand-gold">Tercatat!</strong> Omzet Rp2.650.000 &amp; HPP Susu Rp95.000 masuk buku kas. Laporan PDF ter-update.
+                        </p>
+                        <span class="block text-[9px] text-gray-400 text-right mt-1">14:03</span>
+                      </div>
+                    </div>
+                  </div>
 
-          </div>
-        </div>
-      </section>
+                  <!-- Live Dashboard Card ChatAkun -->
+                  <div class="bg-dark-base rounded-2xl border border-brand-gold/30 p-3.5 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-bold text-white">Dashboard Kedai</span>
+                        <span
+                          class="text-[10px] font-mono bg-brand-green/15 text-brand-green px-2 py-0.5 rounded-full font-bold"
+                        >
+                          LIVE SYNC
+                        </span>
+                      </div>
 
-      <!-- SECTION 5: DASHBOARD HASIL AKHIR (Hitam) -->
-      <section class="sec" style="padding-bottom: 50px;">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">Hasil Akhir yang Anda Dapatkan</span>
-            <h2>Pantau Bisnis Sambil Rebahan dengan Dashboard Mewah.</h2>
-            <p>Tinggalkan tumpukan kertas dan tabel yang bikin pusing. Anda akan mendapatkan akses ke Dashboard pintar yang merangkum kesehatan bisnis Anda secara otomatis.</p>
-          </div>
-          
-          <div class="reveal" style="text-align: center; max-width: 900px; margin: 0 auto;">
-            
-            <div style="
-              background: linear-gradient(160deg, var(--surface-2), var(--surface)); 
-              border: 1px solid var(--gold); 
-              border-radius: 24px; 
-              padding: 6px; 
-              box-shadow: 0 40px 120px -20px rgba(232, 185, 72, 0.35);
-              position: relative;
-            ">
-              <!-- PERBAIKAN: Menambahkan aspect-ratio: 16/8.5 dan object-fit: cover untuk memotong jarak kosong atas-bawah secara otomatis -->
-              <img src="cover1.webp" alt="Dashboard Admin Virtual UMKM" loading="lazy" style="width: 100%; aspect-ratio: 16/8.5; object-fit: cover; object-position: center; border-radius: 18px; display: block;">
-            </div>
-            
-            <div style="
-              background: rgba(232, 185, 72, 0.08);
-              border: 1px solid rgba(232, 185, 72, 0.2);
-              border-radius: 12px;
-              padding: 16px 24px;
-              margin-top: 32px;
-              display: inline-block;
-            ">
-              <p style="font-size: 14.5px; color: var(--gold-2); margin: 0; font-weight: 500; max-width: 680px; text-align: center;">
-                *Visualisasi nyata dari laporan keuangan Anda. Angka Pemasukan, Laba Bersih, dan Dana Pribadi yang terpakai akan otomatis <b>ter-update setiap kali Anda mengirim chat</b> ke Admin Virtual.
-              </p>
-            </div>
+                      <!-- KPI Grid -->
+                      <div class="grid grid-cols-2 gap-2 mb-2.5">
+                        <div class="bg-dark-card p-2.5 rounded-xl border border-dark-border">
+                          <span class="block text-[10px] text-gray-400">Net Sales</span>
+                          <span id="dash-sales" class="font-mono text-sm font-bold text-white">
+                            Rp 2.650.000
+                          </span>
+                        </div>
+                        <div class="bg-dark-card p-2.5 rounded-xl border border-dark-border">
+                          <span class="block text-[10px] text-gray-400">Laba Bersih</span>
+                          <span id="dash-profit" class="font-mono text-sm font-bold text-brand-green">
+                            Rp 1.485.000
+                          </span>
+                        </div>
+                      </div>
 
-          </div>
-        </div>
-      </section>
+                      <!-- Status Kas -->
+                      <div class="bg-dark-card p-2.5 rounded-xl border border-dark-border mb-2.5">
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                          <span class="text-gray-400">Status Kas &amp; QRIS</span>
+                          <span id="dash-cash-status" class="text-brand-green font-bold">Klop (Selisih Rp0)</span>
+                        </div>
+                        <div class="w-full bg-dark-base h-1.5 rounded-full overflow-hidden">
+                          <div class="bg-brand-green h-full w-full"></div>
+                        </div>
+                      </div>
+                    </div>
 
-      <!-- SECTION 6: SOCIAL PROOF / AUTHORITY (Zebra Kuning Muda) -->
-      <section class="sec sec-zebra">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">Mengapa Anda Bisa Percaya Sistem Kami?</span>
-            <h2>Teruji di Lingkungan Kritis Bandara.<br>Kini Hadir untuk Bisnis Anda.</h2>
-          </div>
-          
-          <div class="reveal authority-box">
-            
-            <div>
-              <div style="font-size: 32px; margin-bottom: 16px;">✈️</div>
-              <h3 class="auth-title">Teknologi Enterprise, Harga UMKM</h3>
-              <p class="auth-desc">
-                Sejujurnya, mesin di balik Admin Virtual ini awalnya kami rancang secara khusus untuk menangani <b>Sistem Laporan Maintenance di salah satu Bandara</b>. Sebuah lingkungan di mana data tidak boleh hilang, tidak boleh <i>error</i>, dan harus bekerja cepat 24 jam nonstop.
-              </p>
-              <p class="auth-desc">
-                Melihat betapa tangguhnya sistem otomatisasi <i>chat-to-database</i> ini, kami memutuskan untuk menyederhanakan tampilannya agar bisa digunakan oleh pengusaha seperti Anda untuk menyelamatkan laporan keuangan mereka.
-              </p>
-            </div>
-            
-            <div style="display: flex; flex-direction: column; gap: 20px;">
-              <div class="authority-item">
-                <div style="font-size: 24px;">🔒</div>
-                <div>
-                  <h4 class="auth-feat-title">Akurasi Tingkat Tinggi</h4>
-                  <p class="auth-feat-desc">Sistem yang sama digunakan untuk log pemeliharaan bandara.</p>
-                </div>
-              </div>
-              
-              <div class="authority-item">
-                <div style="font-size: 24px;">⚡</div>
-                <div>
-                  <h4 class="auth-feat-title">Server Anti-Down</h4>
-                  <p class="auth-feat-desc">Infrastruktur cloud yang stabil menangani ribuan chat tanpa antre.</p>
+                    <!-- Alert Kebocoran Stok -->
+                    <div
+                      id="dash-alert-box"
+                      class="bg-brand-gold/10 border border-brand-gold/40 rounded-xl p-2.5 text-[11px] text-brand-gold leading-snug"
+                    >
+                      <strong>⚠️ Alert Stok:</strong> Susu UHT terpakai +4,2% di atas resep standar (potensi over-pouring).
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-
           </div>
-          
         </div>
       </section>
 
-      <!-- SECTION: MAN BEHIND THE SCENE (Latar Gelap) -->
-      <section class="sec" style="padding-top: 40px; padding-bottom: 80px;">
-        <div class="wrap">
-          <div class="sec-head reveal" style="margin-bottom: 50px;">
-            <span class="eyebrow" style="margin-bottom: 16px; border-color: var(--gold); color: var(--gold-2); background: rgba(232, 185, 72, 0.08);">
-              👋 SALAM KENAL
+      <!-- =====================================================================
+           3. PROBLEM AGITATION + "BEFORE VS AFTER" STRIP (SOFT CREAM CANVAS)
+           ===================================================================== -->
+      <section class="bg-cream-soft text-dark-base py-14 sm:py-20 border-b border-amber-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span
+              class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-amber-800 bg-amber-200/70 px-3 py-1 rounded-full mb-3"
+            >
+              Realita Pemilik Kedai Kopi &amp; F&amp;B
             </span>
-            <h2 style="font-size: clamp(32px, 4vw, 46px); margin-bottom: 12px; line-height: 1.2;">
-              Man Behind <span style="background: linear-gradient(120deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; color: transparent;">The Scene</span>.
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-dark-base">
+              Omzet Ramai Setiap Hari, Tapi Akhir Bulan Saldo Rekening Tipis?
             </h2>
-            <p style="font-size: 16px; color: var(--muted); max-width: 540px; margin: 0 auto;">
-              Di balik sistem yang bekerja 24 jam mengamankan arus kas Anda, ada pengusaha nyata yang merancangnya.
-            </p>
           </div>
-          
-          <div class="creator-box reveal">
-            <!-- Sisi Kiri: Foto Kreator -->
-            <div>
-              <img src="hakim.png" alt="Budi (Hakim) Santoso" class="creator-img" loading="lazy">
-            </div>
-            
-            <!-- Sisi Kanan: Cerita & Kredibilitas -->
-            <div class="creator-content">
-              <h3>Budi Hakim, S.T.</h3>
-              <div class="title">Founder Hakim Labs • Teknik Metalurgi ITB</div>
-              
-              <p>
-                Saya telah berkecimpung lama di dunia bisnis <i>online</i>, terutama mendampingi para pelaku UMKM. 
-              </p>
-              <p>
-                Asisten Keuangan Virtual ini sebenarnya lahir dari keresahan pribadi saya. Dulu, saya sangat kesulitan mengatur waktu untuk membuat laporan keuangan setiap harinya, karena tenaga dan pikiran sudah habis terkuras untuk mengurus operasional bisnis.
-              </p>
-              <p>
-                Melalui Hakim Labs, saya merancang sistem otomasi ini agar pengusaha tidak perlu lagi menjadi "karyawan" di bisnisnya sendiri hanya untuk merekap nota.
-              </p>
-              
-              <div class="quote">
-                "Harapan saya, dengan adanya sistem asisten virtual ini, para pelaku UMKM di Indonesia bisa fokus pada hal yang paling penting: Naik Kelas. GO! FIGHT! WIN!"
+
+          <!-- Before vs After Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- BEFORE -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-red-200 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-5">
+                <span
+                  class="w-8 h-8 rounded-xl bg-red-100 text-red-600 font-extrabold flex items-center justify-center text-sm"
+                >
+                  ✕
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-gray-900">
+                  Cara Lama (Manual &amp; Aplikasi Ribet)
+                </h3>
               </div>
+              <ul class="space-y-3.5 text-sm sm:text-[15px] text-gray-700">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-500 font-bold mt-0.5">✕</span>
+                  <span>
+                    <strong>Uang laci sering selisih</strong> &amp; pencairan QRIS, GoFood, GrabFood, ShopeeFood tertahan tanpa terkontrol.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-500 font-bold mt-0.5">✕</span>
+                  <span>
+                    <strong>Biji kopi, susu, dan sirup bocor</strong> (over-pouring / hilang) baru ketahuan saat stok sudah habis.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-500 font-bold mt-0.5">✕</span>
+                  <span>
+                    <strong>Staf malas &amp; gaptek</strong> input ke Excel atau aplikasi akuntansi yang tombolnya rumit.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-500 font-bold mt-0.5">✕</span>
+                  <span>
+                    <strong>Pusing pajak &amp; pembukuan:</strong> nota belanja hilang, bingung hitung Laba Rugi, PBJT 10% Pemda &amp; PPh UMKM 0,5%.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- AFTER -->
+            <div
+              class="bg-dark-base text-white rounded-3xl p-6 sm:p-7 border-2 border-brand-gold shadow-card relative"
+            >
+              <div
+                class="inline-block bg-brand-gold text-dark-base text-[11px] font-extrabold px-3 py-1 rounded-full mb-4"
+              >
+                CARA CHATAKUN • CHAT TERCATAT
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mb-5">
+                Semua Beres Otomatis Cukup Lewat WhatsApp
+              </h3>
+              <ul class="space-y-3.5 text-sm sm:text-[15px] text-gray-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-green font-bold mt-0.5">✓</span>
+                  <span>
+                    <strong>Kasir closing shift via WA:</strong> uang tunai &amp; piutang QRIS/Ojol langsung direkonsiliasi otomatis.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-green font-bold mt-0.5">✓</span>
+                  <span>
+                    <strong>Foto nota belanja langsung di-scan AI:</strong> nominal, item bahan, dan HPP tercatat rapi tanpa ketik manual.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-green font-bold mt-0.5">✓</span>
+                  <span>
+                    <strong>Kebocoran bahan langsung ketahuan:</strong> sistem otomatis memberi peringatan jika pemakaian bahan meleset &gt;2%.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-green font-bold mt-0.5">✓</span>
+                  <span>
+                    <strong>8 Laporan Keuangan &amp; Pajak PDF siap cetak:</strong> Laba Rugi, Arus Kas, Neraca, PBJT 10% &amp; PPh 0,5% Coretax.
+                  </span>
+                </li>
+              </ul>
             </div>
           </div>
-          
         </div>
       </section>
-      
-      <!-- SECTION 7: HARGA / PRICING (Hitam) -->
-      <section class="sec" id="order">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow"><span class="pulse"></span> Pilih Paket Anda</span>
-            <h2>Mulai Otomatisasi Bisnis Anda Hari Ini.</h2>
-            <p>Pilih sesuai ketersediaan waktu Anda. Mau merakit sendiri, atau langsung terima beres?</p>
-          </div>
-          
-          <div class="pricing-grid">
-            <div class="card-diy reveal">
-              <div class="price-head">
-                <span class="label">Untuk yang punya banyak waktu luang</span>
-                <h3>Paket Mandiri (DIY)</h3>
-                <span class="amount">Rp 97.000</span>
-                <span class="sub-amount">Sekali bayar</span>
-              </div>
-              <ul class="incl">
-                <li><span class="c">✓</span> <span>Akses 15 Video Tutorial Lengkap</span></li>
-                <li><span class="c">✓</span> <span>Template Laporan Google Sheets Lengkap</span></li>
-                <li><span class="c">✓</span> <span>Cheatsheet dalam notion lengkap</span></li>
-                <li><span class="c">✓</span> <span>Panduan Setup Asisten Mandiri</span></li>
-                <li><span class="c">✓</span> <span>Bonus Dashboard Interaktif</span></li>
-                
-                <!-- PERUBAHAN: Menghapus tanda silang (X) dan ancaman beban kerja. Diubah menjadi Benefit Positif -->
-                <li><span class="c">✓</span> <span>Belajar mandiri merakit Otomasi AI dengan panduan <i>step-by-step</i></span></li>
-                <li><span class="c">✓</span> <span>Akses diskusi dan bantuan teknis via Grup Komunitas</span></li>
-              </ul>
-              <a href="https://hakimlabs.myscalev.com/checkout-paket-mandiri" class="btn btn-ghost btn-block" onclick="fbq('track', 'InitiateCheckout', {content_name: 'Paket Mandiri'});">Ambil Paket Mandiri</a>
-            </div>
 
-            <div class="card-dfy reveal">
-              <div class="card-badge">⭐ Pilihan Pengusaha Sibuk & Best Value</div>
-              <div class="price-head">
-                <span class="label">Cocok bagi Anda yang ingin fokus cari cuan</span>
-                <h3>Paket Terima Beres (DFY)</h3>
-                <span style="text-decoration: line-through; color: var(--muted-2); font-size: 15px; display: block; margin-bottom: -5px;">Harga Normal: Rp 1.250.000</span>
-                <span class="amount">Rp 499.000</span>
-                <span class="sub-amount">Sekali bayar untuk Setup<br><span style="color:var(--green);font-weight:700;letter-spacing:0.02em;">(GRATIS Biaya Server 1 Tahun Penuh!)</span></span>
-              </div>
-              <ul class="incl">
-                <li><span class="c">✓</span> <span><b>Kami kerjakan 100%</b> setup sistemnya untuk Anda</span></li>
-                <li><span class="c">✓</span> <span><b>BEBAS Biaya Bulanan</b> (Sudah termasuk server cloud 1 tahun pertama)</span></li>
-                <li><span class="c">✓</span> <span><b>Kuota 1.500 Transaksi/Bulan</b> (Gratis! Sangat melimpah untuk operasional UMKM normal)</span></li>
-                <li><span class="c">✓</span> <span>Prioritas Support (Bantuan langsung via WA jika ada kendala)</span></li>
-                <li><span class="c">✓</span> <span><b>Tahun ke-2 Sangat Murah</b> (Perpanjangan server cuma ~Rp 199rb/Tahun)</span></li>
-              </ul>
-              <a href="https://hakimlabs.myscalev.com/checkout-paket-terima-beres" class="btn btn-gold btn-block" style="margin-bottom: 12px;" onclick="fbq('track', 'InitiateCheckout', {content_name: 'Paket Terima Beres'});">Ambil Paket Terima Beres →</a>
-              <div style="text-align: center; font-size: 12.5px; color: var(--gold-2); font-weight: 700;">
-                ⏳ Sisa 7 Slot Promo Bulan Ini
-              </div>
-            </div>
+      <!-- =====================================================================
+           4. CARA KERJA 3 LANGKAH SIMPEL (DARK SURFACE)
+           ===================================================================== -->
+      <section class="bg-dark-base py-14 sm:py-20 border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-brand-gold">
+              Zero Learning Curve
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-2">
+              3 Langkah Simpel, Tanpa Training Berhari-hari
+            </h2>
           </div>
 
-          <!-- Kotak Risk Reversal (Garansi) yang digabungkan dengan Human Friction (Tombol WA) -->
-          <div class="reveal" style="
-            max-width: 640px; 
-            margin: 40px auto 0; 
-            text-align: center; 
-            padding: 30px 24px; 
-            border: 1px dashed rgba(232, 185, 72, 0.5); 
-            border-radius: 16px; 
-            background: rgba(232, 185, 72, 0.05);
-          ">
-            <div style="font-size: 28px; margin-bottom: 10px;">🛡️</div>
-            <h4 style="font-size: 18px; font-weight: 800; margin-bottom: 10px; color: var(--gold-2);">Garansi 7 Hari Uang Kembali 100%</h4>
-            <p style="font-size: 14.5px; color: var(--muted); margin: 0 0 24px 0; line-height: 1.6;">
-              Jika Admin Virtual gagal mencatat transaksi Anda sesuai yang kami demokan, silakan hubungi kami dan biaya setup Anda akan dikembalikan seutuhnya. <b>Tidak ada risiko sama sekali untuk Anda!</b>
-            </p>
-            
-            <div style="padding-top: 24px; border-top: 1px solid rgba(232, 185, 72, 0.15);">
-              <p style="font-size: 14.5px; color: var(--text); margin-bottom: 14px; font-weight: 600;">
-                Masih ragu atau ada pertanyaan spesifik tentang bisnis Anda?
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Step 1 -->
+            <div class="bg-dark-card border border-dark-border rounded-3xl p-6 relative">
+              <div
+                class="w-10 h-10 rounded-2xl bg-brand-gold text-dark-base font-mono font-extrabold text-lg flex items-center justify-center mb-4"
+              >
+                01
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-2">Tim Chat di WhatsApp</h3>
+              <p class="text-sm text-gray-300 leading-relaxed">
+                Kasir kirim laporan closing shift, barista foto nota belanja atau cek stok langsung di WA biasa. Tidak perlu download aplikasi baru.
               </p>
-              
-              <!-- Tombol WA DENGAN TRACKING EVENT "Lead" TERBARU -->
-              <a href="https://wa.me/6281375450871?text=Halo%20Tim%20Hakim%20Labs,%20saya%20tertarik%20dengan%20Admin%20Keuangan%20Virtual%20tapi%20masih%20ada%20yang%20ingin%20ditanyakan." target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: #ffffff; font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: 14px; text-decoration: none; box-shadow: 0 10px 24px -6px rgba(37, 211, 102, 0.5); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'" onclick="fbq('track', 'Lead');">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-                Konsultasi Tim Ahli via WA
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-dark-card border border-dark-border rounded-3xl p-6 relative">
+              <div
+                class="w-10 h-10 rounded-2xl bg-brand-gold text-dark-base font-mono font-extrabold text-lg flex items-center justify-center mb-4"
+              >
+                02
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-2">
+                AI ChatAkun Hitung Otomatis
+              </h3>
+              <p class="text-sm text-gray-300 leading-relaxed">
+                AI membaca foto struk, memisahkan potongan komisi GoFood/GrabFood/ShopeeFood, serta menghitung HPP &amp; Prime Cost secara instan.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-dark-card border border-dark-border rounded-3xl p-6 relative">
+              <div
+                class="w-10 h-10 rounded-2xl bg-brand-green text-dark-base font-mono font-extrabold text-lg flex items-center justify-center mb-4"
+              >
+                03
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-2">
+                Bos Pantau &amp; Cetak PDF
+              </h3>
+              <p class="text-sm text-gray-300 leading-relaxed">
+                Buka dashboard dari HP kapan saja. Unduh 8 laporan standar USAR F&amp;B + Form Pajak Pemda PBJT 10% &amp; DJP PP 20/2026 siap print.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           5. SHOWCASE 8 FITUR UNGGULAN (LIGHT NEUTRAL CANVAS)
+           ===================================================================== -->
+      <section class="bg-cream-light text-dark-base py-14 sm:py-20 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span
+              class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-dark-base bg-brand-gold/40 px-3 py-1 rounded-full mb-3"
+            >
+              Dirancang Khusus Operasional F&amp;B
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-dark-base">
+              8 Fitur Lengkap Pengaman Profit Kedai Anda
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Fitur 1 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">💳</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                Rekonsiliasi Kas &amp; Piutang Ojol
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Deteksi otomatis selisih uang laci serta dana QRIS, GoFood, GrabFood &amp; ShopeeFood yang belum cair.
+              </p>
+            </div>
+
+            <!-- Fitur 2 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">🔐</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                ACC Serah Terima Shift via WA
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Operan shift kasir pagi ke malam tercatat berantai dan tervalidasi langsung lewat balasan chat WhatsApp.
+              </p>
+            </div>
+
+            <!-- Fitur 3 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">🧾</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                Petty Cash + Foto Nota Scan AI
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Cukup foto bon belanja pasar atau es batu, AI mengekstrak angka dan mengarsipkan bukti transaksi.
+              </p>
+            </div>
+
+            <!-- Fitur 4 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">📉</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                Deteksi Kebocoran Bahan (&gt;2%)
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Bandingkan pemakaian resep vs stok fisik untuk cegah over-pouring plus analisis Menu Engineering.
+              </p>
+            </div>
+
+            <!-- Fitur 5 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">📦</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                Stock Opname Akhir Bulan
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Input hitung fisik gudang &amp; bar lebih cepat lewat format chat terpandu tanpa rekap kertas berlembar-lembar.
+              </p>
+            </div>
+
+            <!-- Fitur 6 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">📊</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                Laba Rugi, Arus Kas &amp; Neraca
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                8 laporan keuangan standar industri F&amp;B (USAR) tersusun otomatis setiap kali transaksi masuk.
+              </p>
+            </div>
+
+            <!-- Fitur 7 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">🏛️</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                Pajak PBJT 10% &amp; PPh 0,5% PDF
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Lampiran pajak daerah PP 35/2023 &amp; PPh Final UMKM PP 20/2026 (Coretax DJP) terpisah rapi siap cetak.
+              </p>
+            </div>
+
+            <!-- Fitur 8 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+              <div class="text-2xl mb-3">🛡️</div>
+              <h3 class="font-extrabold text-base text-gray-900 mb-1.5">
+                Privasi Zero-Knowledge (UU PDP)
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Data omzet terenkripsi penuh &amp; Anda pegang hak hapus data permanen kapan saja cukup ketik <code class="font-mono bg-gray-100 px-1 rounded text-dark-base">"hapus akun"</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           6. PRICING TABLE DENGAN ANCHORING (3 PAKET PERSIS)
+           ===================================================================== -->
+      <section id="harga" class="bg-dark-base py-16 sm:py-24 border-b border-dark-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-brand-gold">
+              Investasi Lebih Hemat dari 1 Gelas Kopi/Hari
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-2 mb-3">
+              Mulai Gratis, Upgrade Kapan Saja Sesuai Skala Kedai
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300">
+              Tanpa kontrak jangka panjang. Batalkan atau ganti paket kapan pun Anda mau.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch max-w-5xl mx-auto">
+            <!-- Paket 1: Demo Gratis -->
+            <div
+              class="bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div class="text-xs font-mono font-bold uppercase text-gray-400 mb-1">
+                  Uji Coba Tanpa Risiko
+                </div>
+                <h3 class="text-xl font-extrabold text-white mb-3">Demo Gratis</h3>
+                <div class="flex items-baseline gap-1.5 mb-2">
+                  <span class="font-mono text-3xl sm:text-4xl font-extrabold text-white">Rp0</span>
+                  <span class="text-xs text-gray-400">/ 7 Hari atau 20 Chat WA</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-6">
+                  Rasakan langsung kemudahan catat transaksi &amp; lihat hasil laporan otomatis.
+                </p>
+
+                <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span><strong>1 No. WhatsApp</strong> terdaftar</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>Simulasi penuh <strong>8 Laporan Keuangan &amp; Pajak</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>Coba scan foto nota belanja pakai AI</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>Tanpa kartu kredit &amp; tanpa komitmen</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="https://dash.chatakun.workers.dev/?mode=demo"
+                data-cta="pricing-demo"
+                class="w-full inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold text-sm py-3.5 px-5 rounded-xl border border-white/15 transition"
+              >
+                Mulai Demo Gratis &rarr;
+              </a>
+            </div>
+
+            <!-- Paket 2: Starter -->
+            <div
+              class="bg-dark-card border border-dark-border rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div class="text-xs font-mono font-bold uppercase text-gray-400 mb-1">
+                  Kedai Rintisan / Solo Owner
+                </div>
+                <h3 class="text-xl font-extrabold text-white mb-3">Starter</h3>
+                <div class="flex items-baseline gap-1 mb-2">
+                  <span class="font-mono text-3xl sm:text-4xl font-extrabold text-white"
+                    >Rp49.000</span
+                  >
+                  <span class="text-xs text-gray-400">/bulan</span>
+                </div>
+                <p class="text-xs text-gray-400 mb-6">
+                  Cocok untuk pemilik kedai yang mengelola kas &amp; pembukuan sendiri.
+                </p>
+
+                <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span><strong>1 No. WhatsApp</strong> (Owner / Toko)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>Kuota <strong>500 chat transaksi/bulan</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>Laporan Harian, Laba Rugi, Arus Kas &amp; Neraca</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>Master Bahan Baku &amp; Resep Menu (HPP)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="https://dash.chatakun.workers.dev/?mode=demo"
+                data-cta="pricing-starter"
+                class="w-full inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold text-sm py-3.5 px-5 rounded-xl border border-white/15 transition"
+              >
+                Pilih Starter &rarr;
+              </a>
+            </div>
+
+            <!-- Paket 3: Bisnis (Highlighted) -->
+            <div
+              class="bg-dark-card border-2 border-brand-gold rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-gold relative lg:-translate-y-2"
+            >
+              <div
+                class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-gold text-dark-base text-[11px] font-extrabold tracking-wider px-3.5 py-1 rounded-full whitespace-nowrap shadow"
+              >
+                PALING LARIS • HEMAT
+              </div>
+
+              <div>
+                <div class="text-xs font-mono font-bold uppercase text-brand-gold mb-1 mt-1">
+                  Kontrol Penuh Tim &amp; Pajak
+                </div>
+                <h3 class="text-xl font-extrabold text-white mb-3">Bisnis</h3>
+                <div class="flex items-baseline gap-1 mb-2">
+                  <span class="font-mono text-3xl sm:text-4xl font-extrabold text-brand-gold"
+                    >Rp99.000</span
+                  >
+                  <span class="text-xs text-gray-300">/bulan</span>
+                </div>
+                <p class="text-xs text-gray-300 mb-6">
+                  Delegasikan input harian ke staf tanpa takut manipulasi atau bocor stok.
+                </p>
+
+                <ul class="space-y-3 text-sm text-gray-100 mb-8">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>
+                      Hingga <strong>5 No. WA</strong> (Owner + Kasir + Barista/Gudang + Manager)
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>Kuota besar <strong>1.500 chat/bulan</strong></span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span><strong>ACC Shift Berantai</strong> &amp; Stock Opname Akhir Bulan</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>
+                      <strong>Lampiran Pajak Resmi Siap Cetak PDF</strong> (PBJT 10% &amp; PPh 0,5%)
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-brand-green font-bold">✓</span>
+                    <span>WA Pengingat Santai otomatis untuk staf tutup shift</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="https://dash.chatakun.workers.dev/?mode=demo"
+                data-cta="pricing-bisnis"
+                class="w-full inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-dark-base font-extrabold text-sm py-4 px-5 rounded-xl shadow-gold transition transform active:scale-95 text-center"
+              >
+                Coba Gratis Dulu / Pilih Bisnis &rarr;
               </a>
             </div>
           </div>
-          
         </div>
       </section>
 
-      <!-- SECTION 8: FAQ (Zebra Kuning Muda) -->
-      <section class="sec sec-zebra">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">Masih ragu?</span>
-            <h2>Pertanyaan yang Sering Muncul.</h2>
+      <!-- =====================================================================
+           7. FAQ ACCORDION (MENGHANCURKAN KEBERATAN)
+           ===================================================================== -->
+      <section class="bg-cream-soft text-dark-base py-14 sm:py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+          <div class="text-center mb-10">
+            <span
+              class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full mb-3"
+            >
+              Pertanyaan Umum
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-dark-base">
+              Masih Ragu? Cek Jawaban Singkat Ini
+            </h2>
           </div>
-          <div class="faq">
-            <details class="reveal">
-              <summary>Apakah saya butuh keahlian IT untuk memakai ini? <span class="pm">+</span></summary>
-              <div class="ans">Tidak sama sekali (terutama jika Anda memilih Paket Terima Beres). Anda hanya butuh aplikasi Telegram untuk mencatat transaksi sehari-hari, sama seperti membalas chat pelanggan.</div>
-            </details>
-            <details class="reveal">
-              <summary>Apakah bisa tracking status operasional / resi? <span class="pm">+</span></summary>
-              <div class="ans">Sistem utama ini fokus mengamankan Arus Kas (Pemasukan, Pengeluaran, Laba Rugi) Anda terlebih dahulu. Untuk sistem operasional khusus (seperti tracking rak, cetak resi thermal otomatis), tersedia paket Custom Build mulai dari Rp 1,5 Juta. Silakan hubungi kami untuk detailnya.</div>
-            </details>
-            <details class="reveal">
-              <summary>Bagaimana jika saya mencampur keuangan pribadi dan usaha? <span class="pm">+</span></summary>
-              <div class="ans">Tidak masalah! Cukup sebutkan saat chat (misal: "Ambil kas laci 50rb buat jajan"). Admin Virtual akan mencatatnya di kolom khusus "Pribadi" sehingga laporan laba/rugi bersih usaha Anda tidak akan rusak atau tercampur.</div>
-            </details>
-            
-            <details class="reveal">
-              <summary>Apakah ada biaya bulanan (langganan)? <span class="pm">+</span></summary>
-              <div class="ans">Kabar baiknya: <b>TIDAK ADA!</b> Jika Anda mengambil Paket Terima Beres, Anda sudah mendapatkan GRATIS biaya operasional Server Cloud dan Token selama 1 Tahun Penuh. Anda baru akan membayar perpanjangan server di tahun ke-2, itu pun biayanya sangat murah (hanya sekitar Rp 199.000 per TAHUN, atau setara 16 ribuan per bulan). Sangat ramah untuk kas UMKM.</div>
+
+          <div class="space-y-3">
+            <!-- FAQ 1 -->
+            <details
+              open
+              class="bg-white rounded-2xl border border-amber-200/90 shadow-sm overflow-hidden"
+            >
+              <summary
+                class="px-5 py-4 font-bold text-sm sm:text-base text-gray-900 flex items-center justify-between gap-4 cursor-pointer select-none"
+              >
+                <span>Apakah staf saya harus install aplikasi baru di HP mereka?</span>
+                <span
+                  class="faq-icon w-7 h-7 rounded-lg bg-amber-100 text-amber-900 font-bold flex items-center justify-center shrink-0 transition-transform duration-200"
+                >
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                <strong>Tidak perlu sama sekali.</strong> Kasir dan barista cukup memakai aplikasi
+                WhatsApp yang sudah ada di HP mereka sehari-hari. Tidak memakan memori HP dan tidak
+                butuh training rumit.
+              </div>
             </details>
 
-            <details class="reveal">
-              <summary>Apakah ada batasan jumlah chat per harinya? <span class="pm">+</span></summary>
-              <div class="ans">
-                Untuk menjaga agar sistem tetap cepat dan tidak <i>error</i>, Paket Terima Beres sudah mencakup <b>Gratis Kuota hingga 1.500 chat transaksi per bulan</b> (sekitar 50 nota transaksi setiap hari). 
-                <br><br>
-                Bagi 90% UMKM, kuota ini sangat berlebih. Namun, jika bisnis Anda sedang sangat ramai dan melebihi kuota tersebut, jangan khawatir! Biaya isi ulang (top-up) kuota tambahan sangatlah murah, hanya sekitar Rp 25.000 untuk ribuan transaksi berikutnya.
+            <!-- FAQ 2 -->
+            <details class="bg-white rounded-2xl border border-amber-200/90 shadow-sm overflow-hidden">
+              <summary
+                class="px-5 py-4 font-bold text-sm sm:text-base text-gray-900 flex items-center justify-between gap-4 cursor-pointer select-none"
+              >
+                <span>Apakah data omzet kedai saya aman dan tidak diintip orang lain?</span>
+                <span
+                  class="faq-icon w-7 h-7 rounded-lg bg-amber-100 text-amber-900 font-bold flex items-center justify-center shrink-0 transition-transform duration-200"
+                >
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                <strong>Aman 100%.</strong> ChatAkun menerapkan standar keamanan tinggi dengan
+                <strong>enkripsi Zero-Knowledge</strong> dan mematuhi regulasi
+                <strong>UU Pelindungan Data Pribadi (UU PDP No. 27/2022)</strong>. Anda juga
+                memiliki hak penuh untuk menghapus seluruh data Anda secara permanen kapan saja
+                cukup dengan mengetik <code class="font-mono bg-gray-100 px-1.5 py-0.5 rounded">"hapus akun"</code> di WhatsApp.
+              </div>
+            </details>
+
+            <!-- FAQ 3 -->
+            <details class="bg-white rounded-2xl border border-amber-200/90 shadow-sm overflow-hidden">
+              <summary
+                class="px-5 py-4 font-bold text-sm sm:text-base text-gray-900 flex items-center justify-between gap-4 cursor-pointer select-none"
+              >
+                <span>Bagaimana kalau staf saya gaptek atau sering salah ketik?</span>
+                <span
+                  class="faq-icon w-7 h-7 rounded-lg bg-amber-100 text-amber-900 font-bold flex items-center justify-center shrink-0 transition-transform duration-200"
+                >
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                AI ChatAkun dirancang memahami bahasa sehari-hari anak kedai, termasuk singkatan dan
+                typo ringan (misal: <em>"beli skm 3 klg 45rb"</em>). Untuk belanja supplier, staf
+                bahkan cukup memfoto struk/nota pakai kamera HP dan AI otomatis membacanya.
+              </div>
+            </details>
+
+            <!-- FAQ 4 -->
+            <details class="bg-white rounded-2xl border border-amber-200/90 shadow-sm overflow-hidden">
+              <summary
+                class="px-5 py-4 font-bold text-sm sm:text-base text-gray-900 flex items-center justify-between gap-4 cursor-pointer select-none"
+              >
+                <span>Apakah laporannya bisa dipakai untuk pajak atau ajukan modal usaha?</span>
+                <span
+                  class="faq-icon w-7 h-7 rounded-lg bg-amber-100 text-amber-900 font-bold flex items-center justify-center shrink-0 transition-transform duration-200"
+                >
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                <strong>Ya, sangat bisa.</strong> Laporan disusun mengikuti standar akuntansi industri
+                F&amp;B (USAR) lengkap dengan Laba Rugi, Arus Kas, dan Neraca siap cetak PDF untuk
+                keperluan perbankan/investor, serta lampiran pajak terpisah untuk
+                <strong>PBJT 10% Pemda (PP 35/2023)</strong> dan
+                <strong>PPh Final UMKM 0,5% (PP 20/2026 Coretax DJP)</strong>.
               </div>
             </details>
           </div>
         </div>
       </section>
 
+      <!-- =====================================================================
+           8. FINAL CTA BANNER
+           ===================================================================== -->
+      <section class="bg-dark-base py-14 sm:py-20 border-t border-dark-border">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <div
+            class="bg-gradient-to-br from-dark-card to-[#16171B] border border-brand-gold/40 rounded-3xl p-7 sm:p-12 shadow-card"
+          >
+            <span
+              class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-brand-gold mb-3"
+            >
+              Siap Naik Kelas Hari Ini?
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4">
+              Berhenti Menebak-nebak Profit Kedai Anda.
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 max-w-xl mx-auto mb-7 leading-relaxed">
+              Mulai uji coba gratis 7 hari sekarang. Masuk 1 pintu pakai nomor WhatsApp Anda, tanpa
+              install aplikasi, dan lihat langsung laporan kedai Anda tersusun otomatis.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <a
+                href="https://dash.chatakun.workers.dev/?mode=demo"
+                data-cta="demo-footer"
+                class="w-full sm:w-auto inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-dark-base font-extrabold text-base px-7 py-4 rounded-2xl shadow-gold transition"
+              >
+                🚀 Coba Gratis 7 Hari Sekarang &rarr;
+              </a>
+              <a
+                href="https://wa.me/6281375450871?text=Halo%20ChatAkun%2C%20saya%20lihat%20iklan%20dan%20ingin%20tanya%20paket"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="wa-sales-footer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-2xl border border-white/15 transition"
+              >
+                <span class="text-brand-green text-lg">●</span> Tanya Admin via WA
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div class="brand"><span class="dot">₹</span> Hakim Labs</div>
-        <div class="copy">
-          © 2026 Hakim Labs • Solusi Otomatisasi UMKM Indonesia
+    <!-- Footer Minimalis -->
+    <footer class="bg-[#151619] border-t border-dark-border py-8 text-center text-xs text-gray-400">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="font-extrabold text-sm">
+          <span class="text-white">Chat</span><span class="text-brand-gold">Akun</span>
+          <span class="font-mono text-[10px] text-gray-500 ml-2">CHAT TERCATAT</span>
+        </div>
+        <div>
+          &copy; 2026 ChatAkun • Pembukuan &amp; Pajak Otomatis UMKM Kedai Kopi &amp; F&amp;B Indonesia
         </div>
       </div>
     </footer>
 
-    <script>
-      // 1. SCRIPT ANIMASI SCROLL
-      const io = new IntersectionObserver((es) => {
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      
-      document.querySelectorAll('.reveal').forEach((el, i) => {
-        el.style.transitionDelay = Math.min(i % 4, 3) * 0.08 + 's';
-        io.observe(el);
-      });
+    <!-- =====================================================================
+         STICKY MOBILE BOTTOM BAR (MUNCUL SAAT USER SCROLL MELEWATI HERO)
+         ===================================================================== -->
+    <div
+      id="sticky-mobile-bar"
+      class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-dark-base/95 backdrop-blur-md border-t border-dark-border px-3 py-2.5 translate-y-full transition-transform duration-300"
+    >
+      <div class="flex items-center gap-2 max-w-md mx-auto">
+        <a
+          href="https://wa.me/6281375450871?text=Halo%20ChatAkun%2C%20saya%20lihat%20iklan%20dan%20ingin%20tanya%20paket"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="wa-sticky-mobile"
+          class="flex-1 inline-flex items-center justify-center gap-1.5 bg-dark-card text-white font-bold text-xs py-3 px-3 rounded-xl border border-white/15 active:scale-95 transition"
+        >
+          <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+          <span>Tanya Admin WA</span>
+        </a>
+        <a
+          href="https://dash.chatakun.workers.dev/?mode=demo"
+          data-cta="demo-sticky-mobile"
+          class="flex-[1.35] inline-flex items-center justify-center bg-brand-gold text-dark-base font-extrabold text-xs py-3 px-3.5 rounded-xl shadow-gold active:scale-95 transition"
+        >
+          Coba Gratis 7 Hari &rarr;
+        </a>
+      </div>
+    </div>
 
-      // 2. SCRIPT VIDEO TERBARU: MUTLAK ANTI MACET
-      document.addEventListener("DOMContentLoaded", function() {
-        const overlay = document.getElementById("video-overlay");
-        const video = document.getElementById("demoVideo");
-        const clickHint = document.getElementById("click-hint");
-        
-        if (overlay && video) {
-          overlay.addEventListener("click", () => {
-            // Sembunyikan cover secara instan
-            overlay.style.display = "none";
-            if (clickHint) clickHint.style.display = "none";
-            
-            // Perintahkan video play
-            const playPromise = video.play();
-            if (playPromise !== undefined) {
-              playPromise.catch(error => {
-                console.log("Autoplay dicegat sistem HP, namun video control sudah terbuka agar bisa diplay manual:", error);
+    <!-- =====================================================================
+         VANILLA JS: INTERACTIVE MOCKUP + UTM PASS-THROUGH + META PIXEL TRACKING
+         ===================================================================== -->
+    <script>
+      (function () {
+        // 1. UTM Parameter Pass-Through ke semua link CTA eksternal (dash.chatakun & wa.me)
+        const currentSearch = window.location.search;
+        if (currentSearch && currentSearch.length > 1) {
+          const incomingParams = new URLSearchParams(currentSearch);
+          document.querySelectorAll('a[data-cta]').forEach((link) => {
+            try {
+              const url = new URL(link.href);
+              incomingParams.forEach((value, key) => {
+                // Jangan timpa parameter bawaan seperti ?mode=demo atau ?text=
+                if (!url.searchParams.has(key)) {
+                  url.searchParams.set(key, value);
+                }
+              });
+              link.href = url.toString();
+            } catch (e) {
+              // Abaikan jika URL tidak valid
+            }
+          });
+        }
+
+        // 2. Meta Pixel Lead Event Hook saat tombol CTA diklik
+        document.querySelectorAll('a[data-cta]').forEach((link) => {
+          link.addEventListener('click', function () {
+            const ctaLabel = this.getAttribute('data-cta') || 'cta_click';
+            if (typeof window.fbq === 'function') {
+              window.fbq('track', 'Lead', {
+                content_name: ctaLabel,
+                content_category: 'ChatAkun F&B SaaS',
               });
             }
           });
+        });
 
-          // Auto-pause kalau disekrol keluar layar
-          const pauseObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-              if (!entry.isIntersecting && !video.paused) {
-                video.pause(); 
-              }
-            });
-          }, { threshold: 0.05 }); 
-          
-          pauseObserver.observe(video);
+        // 3. Sticky Mobile Bottom Bar Visibility (muncul setelah scroll melewati Hero)
+        const heroSection = document.getElementById('hero');
+        const stickyBar = document.getElementById('sticky-mobile-bar');
+        if (heroSection && stickyBar && 'IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                  stickyBar.classList.remove('translate-y-full');
+                } else {
+                  stickyBar.classList.add('translate-y-full');
+                }
+              });
+            },
+            { threshold: 0.1 }
+          );
+          observer.observe(heroSection);
         }
-      });
+
+        // 4. Interactive Hero Mockup Scenario Switcher
+        const scenarios = {
+          shift: {
+            msg1: 'Tutup kasir shift pagi: tunai 650rb, QRIS 2jt',
+            msg2: 'Beli susu 95rb (foto struk terlampir 🧾)',
+            reply:
+              '✅ <strong class="text-brand-gold">Tercatat!</strong> Omzet Rp2.650.000 &amp; HPP Susu Rp95.000 masuk buku kas. Laporan PDF ter-update.',
+            sales: 'Rp 2.650.000',
+            profit: 'Rp 1.485.000',
+            cashStatus: 'Klop (Selisih Rp0)',
+            alert:
+              '<strong>⚠️ Alert Stok:</strong> Susu UHT terpakai +4,2% di atas resep standar (potensi over-pouring).',
+          },
+          nota: {
+            msg1: 'Foto nota belanja supplier: 5kg Arabica &amp; 12L Susu UHT',
+            msg2: 'Total Rp840rb bayar via transfer BCA toko',
+            reply:
+              '🧾 <strong class="text-brand-gold">Scan Nota AI Selesai!</strong> Stok bahan bertambah otomatis &amp; Arus Kas terpotong Rp840.000.',
+            sales: 'Rp 2.650.000',
+            profit: 'Rp 1.485.000',
+            cashStatus: 'Saldo BCA Ter-update',
+            alert:
+              '<strong>✅ Stok Aman:</strong> Persediaan Arabica &amp; Susu UHT cukup untuk estimasi 6 hari operasional.',
+          },
+        };
+
+        const simButtons = document.querySelectorAll('.sim-btn');
+        simButtons.forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const key = this.getAttribute('data-scenario');
+            const data = scenarios[key];
+            if (!data) return;
+
+            simButtons.forEach((b) => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.getElementById('wa-msg-1').innerHTML = data.msg1;
+            document.getElementById('wa-msg-2').innerHTML = data.msg2;
+            document.getElementById('wa-bot-reply').innerHTML = data.reply;
+            document.getElementById('dash-sales').textContent = data.sales;
+            document.getElementById('dash-profit').textContent = data.profit;
+            document.getElementById('dash-cash-status').textContent = data.cashStatus;
+            document.getElementById('dash-alert-box').innerHTML = data.alert;
+          });
+        });
+      })();
     </script>
   </body>
 </html>
